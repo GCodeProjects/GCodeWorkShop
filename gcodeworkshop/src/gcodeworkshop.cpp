@@ -50,6 +50,7 @@
 #include <QProcess>             // for QProcess
 #include <QRect>                // for QRect
 #include <QSettings>            // for QSettings, QSettings::IniFormat, QSettings::NoError
+#include <QStandardPaths>       // for QStandardPaths
 #include <QStatusBar>           // for QStatusBar
 #include <QString>              // for QString, operator+, operator!=, operator==
 #include <QTextStream>          // for QTextStream
@@ -763,7 +764,7 @@ void GCodeWorkShop::diffTwoFiles(const QString& filename1, const QString& filena
 
 void GCodeWorkShop::doCalc()
 {
-	if (!QFile::exists(m_calcBinary)) {
+	if (QStandardPaths::findExecutable(m_calcBinary).isEmpty()) {
 		QMessageBox::information(mainWindow(), tr("Information"),
 		                         tr("Set correct calculator program name in configuration dialog."));
 		return;
@@ -776,12 +777,7 @@ void GCodeWorkShop::doCalc()
 		proc->setObjectName("Calc569");
 	}
 
-	bool isNotRun;
-#if QT_VERSION < QT_VERSION_CHECK(5, 3, 0)
-	isNotRun = proc->pid() == 0;
-#else
-	isNotRun = proc->processId() == 0;
-#endif
+	bool isNotRun = proc->processId() == 0;
 
 	if (isNotRun) {
 		proc->start(m_calcBinary, QStringList());
