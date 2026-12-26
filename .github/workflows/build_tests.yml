@@ -49,8 +49,8 @@ jobs:
             build:    make
           }
         - {
-            name:     macOS_arm64,
-            os:       macos-15,
+            name:     macOS_x64,
+            os:       macos-15-intel,
             # https://stackoverflow.com/a/77631382
             q_extra:  "-early QMAKE_DEFAULT_LIBDIRS=$(xcrun -show-sdk-path)/usr/lib",
             build:    make
