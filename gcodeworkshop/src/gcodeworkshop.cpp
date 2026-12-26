@@ -202,14 +202,14 @@ void GCodeWorkShop::launch(const QStringList& args)
 		}
 	}
 
+	if (!m_startEmpty) {
+		openFilesFromSession();
+	}
+
 	if (!diff) {
 		for (const QString& a : args) {
 			openFile(a);
 		}
-	}
-
-	if (!m_startEmpty) {
-		openFilesFromSession();
 	}
 
 	m_mainWindow->fileActions()->openExample()->setEnabled(QDir(EXAMPLES_PATH).exists()
