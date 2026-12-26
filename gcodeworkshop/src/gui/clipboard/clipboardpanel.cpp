@@ -99,6 +99,7 @@ void GUI::ClipboardPanel::loadIcons()
 
 void GUI::ClipboardPanel::addText(const QString& text)
 {
+	QString title("");
 	QString limitedText = text;
 	limitedText.truncate(m_maxTextSize);
 
@@ -113,6 +114,7 @@ void GUI::ClipboardPanel::addText(const QString& text)
 		QStandardItem* item = root->child(i, 0);
 
 		if (limitedText == item->child(0, 0)->text()) {
+			title = item->text();
 			root->removeRow(i);
 			break;
 		}
@@ -128,7 +130,7 @@ void GUI::ClipboardPanel::addText(const QString& text)
 		}
 	}
 
-	addItem(limitedText, "");
+	addItem(limitedText, title);
 	m_modified = true;
 	ui->treeView->expandAll();
 }
@@ -250,6 +252,12 @@ void GUI::ClipboardPanel::removeSelectedItems()
 
 void GUI::ClipboardPanel::treeViewDoubleClick(const QModelIndex& id)
 {
+	QStandardItem* item = m_model->itemFromIndex(id);
+
+	if (item == nullptr || item->hasChildren()) {
+		return;
+	}
+
 	emit hitText(textByIndex(id));
 }
 
